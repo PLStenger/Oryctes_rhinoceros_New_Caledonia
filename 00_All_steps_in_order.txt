@@ -1,0 +1,25 @@
+python3 /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/00_scripts/00_merge_COI_sequences.py \
+    --input_dir /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/01_raw_data \
+    --output /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/02_merged_data/sequences_COI.fasta
+
+cat /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/02_merged_data/sequences_COI.fasta /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/03_Marshall_data/marshall2017_COI.fasta /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/03_Oryctes_nasicornis/O_nasicornis.fasta /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/03_Guam/guam.fasta > /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_oryctes.fasta
+
+mafft --auto --adjustdirection /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_oryctes.fasta > /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_aligned.fasta
+
+
+# pour enlever les colonnes avec trop de gaps 
+trimal -in /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_aligned.fasta \
+       -out /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_aligned_trimmed.fasta \
+       -gt 0.8 \
+       -fasta
+
+iqtree -s all_COI_aligned_trimmed.fasta \
+       -m MFP \
+       -B 1000 \
+       -T AUTO \
+       -o "_R_Oryctes_nasicornis_voucher_KM445796" \
+       --prefix oryctes_COI_ModelFinder_rooted
+
+--> Ensuite PopArt median_joining_epsilon_0
+
+--> + Blast de chaque séquences de NC pour voir le meilleur match

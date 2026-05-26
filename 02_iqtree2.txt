@@ -1,0 +1,41 @@
+# iqtree -s /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/all_COI_aligned.fasta -m GTR+G -bb 1000 -alrt 1000 -nt AUTO
+# # -bb 1000 = 1000 ultrafast bootstrap
+# # Sortie : fichier .treefile
+# 
+# cd /Users/stengerpierre-louis/Desktop/GENOSCREEN-Projet13413-21052026/04_All_sequences_aligned/
+# 
+# iqtree -s all_COI_aligned.fasta \
+#        -m MFP \
+#        -B 1000 \
+#        -alrt 1000 \
+#        -T AUTO \
+#        --prefix oryctes_COI_phylo_MFP
+# 	   
+# 	   
+# iqtree -s all_COI_aligned_trimmed.fasta \
+#        -m GTR+I+G \
+#        -B 1000 \
+#        -T AUTO \
+#        --prefix oryctes_COI_phylo_GTR_IG -redo
+# 	   
+# 	   
+# # Calculer les distances avec IQ-TREE
+# iqtree -s all_COI_aligned_trimmed.fasta \
+#        -m GTR+I+G \
+#        -dist \
+#        --prefix distances_COI
+# 
+# 
+# # Pour trouver automatiquement le meilleur modele:
+# iqtree -s all_COI_aligned_trimmed.fasta \
+#        -m MFP \
+#        -B 1000 \
+#        -T AUTO \
+#        --prefix oryctes_COI_ModelFinder
+	   
+iqtree -s all_COI_aligned_trimmed.fasta \
+       -m MFP \
+       -B 1000 \
+       -T AUTO \
+       -o "_R_Oryctes_nasicornis_voucher_KM445796" \
+       --prefix oryctes_COI_ModelFinder_rooted
